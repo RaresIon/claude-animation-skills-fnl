@@ -1,0 +1,118 @@
+[
+ {
+  "t": "Surrounded?",
+  "gap": 0.2,
+  "speed": 1.08
+ },
+ {
+  "t": "Wait for something louder.",
+  "gap": 0.15,
+  "speed": 1.08
+ },
+ {
+  "t": "Then go the other way.",
+  "gap": 0.5,
+  "speed": 1.08
+ },
+ {
+  "t": "At six twenty-nine, Bia's team is waiting for their ride home, the six-thirty boat.",
+  "gap": 0.3,
+  "speed": 1.08
+ },
+ {
+  "t": "Seven of the quiet ones, as the river people call them, are right outside.",
+  "gap": 0.35,
+  "speed": 1.08
+ },
+ {
+  "t": "Bia clamps Pipoca's mouth.",
+  "gap": 0.25,
+  "speed": 1.08
+ },
+ {
+  "t": "Well, almost.",
+  "gap": 1.4,
+  "speed": 1.08
+ },
+ {
+  "t": "Then the boat sounds its horn, and all seven follow it down the dock, straight off the end.",
+  "gap": 0.5,
+  "speed": 1.08
+ },
+ {
+  "t": "The quiet ones don't swim.",
+  "gap": 0.25,
+  "speed": 1.08
+ },
+ {
+  "t": "They sink.",
+  "gap": 0.6,
+  "speed": 1.08
+ },
+ {
+  "t": "The boat leaves without its passengers.",
+  "gap": 0.7,
+  "speed": 1.08
+ },
+ {
+  "t": "So the team slips out the back window, the other way.",
+  "gap": 0.35,
+  "speed": 1.08
+ },
+ {
+  "t": "Santa Rita went quiet at six.",
+  "gap": 0.25,
+  "speed": 1.08
+ },
+ {
+  "t": "But Rai's boat is there, and it's the only way down the river.",
+  "gap": 0.7,
+  "speed": 1.08
+ },
+ {
+  "t": "Rule number two: sound carries far in the jungle, so Rai cuts vines with slow upward strokes, and they stop often to listen.",
+  "gap": 0.4,
+  "speed": 1.08
+ },
+ {
+  "t": "Twice, they hear one before they see it.",
+  "gap": 1.5,
+  "speed": 1.08
+ },
+ {
+  "t": "Rai keeps that up for six kilometres.",
+  "gap": 0.35,
+  "speed": 1.08
+ },
+ {
+  "t": "Rai. There's a monkey on your hat.",
+  "gap": 0.35,
+  "voice": "am_liam",
+  "speed": 1.08,
+  "gain": 0.7,
+  "who": "CAIO"
+ },
+ {
+  "t": "No, there isn't.",
+  "gap": 0.7,
+  "voice": "am_onyx",
+  "speed": 0.95,
+  "gain": 0.85,
+  "who": "RAI"
+ },
+ {
+  "t": "At dusk, the creek turns into rapids, and the roar covers every sound they make.",
+  "gap": 0.5,
+  "speed": 1.08
+ },
+ {
+  "t": "There was just one problem.",
+  "gap": 0.45,
+  "speed": 1.08
+ },
+ {
+  "t": "Down here, they couldn't hear the quiet ones coming either.",
+  "gap": 0,
+  "speed": 1.08
+ }
+]

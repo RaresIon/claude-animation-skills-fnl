@@ -1,0 +1,9 @@
+seg/
+stills/
+qa/
+silent.mp4
+*.part.mp4
+build.log
+audio/line_*.wav
+audio/mix.wav
+*.mp4
