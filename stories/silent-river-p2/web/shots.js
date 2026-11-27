@@ -6,12 +6,12 @@ const FEAR = (look = [0, 0], extra = {}) => Object.assign({ eyes: 'wide', browUp
 const shoulderPt = (R, k = 'F') => R.arms[k][0];
 const HORN = wt(7, 'horn');
 const CARD = Le(21) + 1.45;                 // twist image held, then the A/B/C card
-const END = CARD + 4.8;
+const END = CARD + 5.2;
 // shot boundaries (absolute seconds)
 const T = {
   h2: 2.2, b2: Le(2) + .27, lab: 7.4, stilts: 10.3, slit: 12.7, clamp: 15.2, squeak: 17.45, snap: 18.95, ladder: 20.0,
   horn: 20.95, dockwalk: 23.3, dockend: 25.45, under: 27.7, boat: 29.25, watch: 31.25, backwin: 32.75, drop: 35.2, wide2: 37.2,
-  edge: 39.0, map: 40.6, trail: 42.9, vine: 45.3, freeze: 47.6, far: 50.55, creek: 52.85, onward: 54.85, hat: 56.5, rai: 59.55,
+  edge: 39.0, map: 40.6, trail: 42.4, vine: 45.3, freeze: 47.6, far: 50.55, creek: 52.85, onward: 54.85, hat: 56.5, rai: 59.55,
   rapids: 61.4, relax: 63.95, down: 66.6, stiff: 68.75, final: 71.0, card: CARD,
 };
 window.CAP_OFF = [[CARD, 999]];
@@ -43,7 +43,7 @@ function hookScene(ctx, t, lt, cam, o = {}) {
       // the walker: a step behind Caio, swaying, arms at its sides (hand rises only in the final image)
       const wx = o.walkerX || 740, wy = RP.ground - 70;
       const R = quiet(c, { x: wx, y: wy, s: o.ws || 640, flip: -1, t, ph: .7, id: 3, reach: 0, tilt: .38, lean: .16, turn: .45,
-        hands: o.hands ? o.hands() : null, claw: { F: .3, B: .2 } });
+        hands: o.hands ? o.hands() : null, claw: { F: o.hands ? 1 : .3, B: .2 } });
       if (o.walkerR) o.walkerR(R);
       // Caio kneeling at the edge, facing the water (the camera), filling a bottle
       const cx = 470, cy = RP.ground + 30;
@@ -92,8 +92,8 @@ function labScene(ctx, t, lt, cam, o = {}) {
 function labCast(ctx, t, lt, o = {}) {
   const fl = LAB.floor;
   // Rai by the back window, Caio in the middle, Bia under the window
-  person(ctx, { kind: 'rai', x: o.raiX || 210, y: fl, s: 470, crouch: .9, lean: .15, flip: o.raiFlip || 1, feet: { F: [.12, 0], B: [-.1, 0] }, hands: o.raiHands || { F: [.2, -.12], B: [.12, -.08] }, face: FEAR([.6, 0], { mouth: 'flat' }) });
-  person(ctx, { kind: 'caio', x: o.caioX || 420, y: fl, s: 460, crouch: .95, lean: .2, feet: { F: [.12, 0], B: [-.1, 0] }, hands: { F: [.18, -.14], B: [.1, -.1] }, face: FEAR([.7, -.2]), sweat: o.sweat || 0 });
+  person(ctx, { kind: 'rai', x: o.raiX || 210, y: fl, s: 470, crouch: .9, sweat: .8, hipDx: Math.sin(t * 37) * .004, lean: .15, flip: o.raiFlip || 1, feet: { F: [.12, 0], B: [-.1, 0] }, hands: o.raiHands || { F: [.2, -.12], B: [.12, -.08] }, face: FEAR([.6, 0], { mouth: 'flat' }) });
+  person(ctx, { kind: 'caio', x: o.caioX || 420, y: fl, s: 460, crouch: .95, hipDx: Math.sin(t * 41) * .004, lean: .2, feet: { F: [.12, 0], B: [-.1, 0] }, hands: { F: [.18, -.14], B: [.1, -.1] }, face: FEAR([.7, -.2], { mouth: 'o' }), sweat: 1 });
 }
 SHOTS.push({ start: T.lab, end: T.stilts, tr: 'cut', draw(ctx, lt, t) {
   const h = hh(t, 2.5);
@@ -143,7 +143,7 @@ function belowView(ctx, t, cam, o = {}) {
   list.forEach(([x, y, i]) => {
     const sw = Math.sin(t * .5 + i) * 50;
     const up = o.snap != null && t > o.snap;
-    quiet(ctx, { x: x + (up ? 0 : sw), y, s: 380, flip: (Math.cos(t * .5 + i) > 0) ? 1 : -1, t, ph: i, id: i, dist: up ? null : t * .3, reach: up ? .4 : .55, tilt: up ? -.35 : .35, turn: up ? 0 : .35 });
+    quiet(ctx, { x: x + (up ? 0 : sw), y, s: 520, flip: (Math.cos(t * .5 + i) > 0) ? 1 : -1, t, ph: i, id: i, dist: up ? null : t * .3, reach: up ? .4 : .55, tilt: up ? -.35 : .35, turn: up ? 0 : .35 });
   });
   if (o.extra) o.extra(ctx);
 }
@@ -263,7 +263,7 @@ function dockCount(t) { let n = 0; for (let i = 0; i < 7; i++) if (t < 24.3 + i 
 SHOTS.push({ start: T.dockwalk, end: T.dockend, tr: 'cut', draw(ctx, lt, t) {
   // along the dock: they file out toward the horn
   const h = hh(t, 2.5);
-  const cam = { x: 780 + h[0] + lt * 30, y: 880 + h[1], z: 1.8 };
+  const cam = { x: 800 + h[0] + lt * 50, y: 900 + h[1], z: 2.4 };
   dockScene(ctx, t, cam, { boatX: 1200, boatS: .25, ripples: dockRipples(t), cast: c => dockFile(c, t, 125) });
   dawnGrade(ctx, .2);
   chip(ctx, `DOCK ${dockCount(t)}`, 540, 500, { style: 'red', size: 40, align: 'center' });
@@ -317,45 +317,56 @@ SHOTS.push({ start: T.watch, end: T.backwin, tr: 'cut', draw(ctx, lt, t) {
 } });
 // ===== b4 · 06:34 · out the back, the other way =====
 SHOTS.push({ start: T.backwin, end: T.drop, tr: 'cut', draw(ctx, lt, t) {
+  // outside, land side: Rai eases the back window open, looks out; Bia passes Pipoca out onto the sill
   const h = hh(t, 2);
-  const cam = { x: 380 + h[0], y: 960 + h[1], z: 1.15 };
-  const op = kf(lt, [[.3, 0], [1.4, 1]]);
-  labInterior(ctx, t, cam, { winX: LAB.winX, backOpen: op });
-  applyCam(ctx, cam, 1);
-  // Rai at the back window easing it open
-  const RR = person(ctx, { kind: 'rai', x: 240, y: LAB.floor, s: 620, flip: -1, crouch: .1, lean: .05, hands: { F: { w: [lerp(160, 70, op), 760] }, B: { w: [lerp(165, 110, op), 840] } }, face: { eyes: 'normal', look: [1, 0], mouth: 'flat', browAng: .2 } });
-  // Bia passes Pipoca out
-  const pk = kf(lt, [[1.5, 0], [2.3, 1]]);
-  const px = lerp(470, 120, pk), py = lerp(1000, 880, pk) - Math.sin(pk * Math.PI) * 60;
-  person(ctx, { kind: 'bia', x: 520, y: LAB.floor, s: 520, flip: -1, crouch: .5, lean: .15, hands: { F: { w: [px + 30, py + 10] }, B: { w: [px - 10, py + 20] } }, face: FEAR([1, 0]) });
-  pipoca(ctx, { x: px, y: py + 30, s: 190, flip: -1, t, look: [1, 0], arms: 'grip' });
-  person(ctx, { kind: 'caio', x: 760, y: LAB.floor, s: 500, flip: -1, crouch: .9, lean: .15, feet: { F: [.12, 0], B: [-.1, 0] }, face: FEAR([1, 0]), sweat: .7 });
-  heroDark(ctx);
-  const rp = proj(cam, RR.head[0], RR.head[1] - 110);
-  nameTag(ctx, 'RAI', 'RIVER GUIDE · 58', 560, 480, clamp((lt - .5) / .35), '#e07b39', rp[0], rp[1]);
+  const cam = { x: 175 + h[0], y: 712 + h[1], z: 3.4 };
+  const op = kf(lt, [[.3, 0], [1.2, 1]]);
+  const wx = ST.hutX + 22, wy = ST.hutTop + 70, ww = 60, wh = 58;
+  station(ctx, t, cam, { noTrees: true, hut: { backOpen: op }, front: c => {
+    // inside the opening: Rai's face, then Bia's arms with Pipoca
+    c.save(); c.beginPath(); c.rect(wx, wy, ww * op, wh); c.clip();
+    const rx = kf(lt, [[.9, wx + 80], [1.4, wx + 34]]);
+    person(c, { kind: 'rai', x: rx, y: wy + 150, s: 150, flip: -1, face: { eyes: 'wide', look: [1, .3], mouth: 'flat', browAng: .25 }, shadow: false });
+    c.restore();
+    const pk = kf(lt, [[1.6, 0], [2.2, 1]]);
+    if (lt > 1.5) {
+      const px = lerp(wx + 40, wx + 2, pk), py = wy + wh + 2 - Math.sin(pk * Math.PI) * 10;
+      pipoca(c, { x: px, y: py, s: 30, flip: -1, t, look: [1, .5], arms: 'grip' });
+      // Bia's arms reach out of the window, holding her (her body stays inside)
+      c.save(); c.beginPath(); c.rect(wx, wy, ww, wh); c.clip();
+      person(c, { kind: 'bia', x: wx + 52, y: wy + 120, s: 120, flip: -1, lean: .3, hands: { F: { w: [px + 6, py - 6] }, B: { w: [px + 12, py - 2] } }, face: FEAR([1, .4]), shadow: false });
+      c.restore();
+      for (const hx of [px + 6, px + 12]) { circle(c, hx, py - 4, 3.6); c.fillStyle = INK; c.fill(); }
+    }
+  } });
+  dawnGrade(ctx, .25);
+  const rp = proj(cam, wx + 34, wy + 20);
+  nameTag(ctx, 'RAI', 'RIVER GUIDE · 58', 560, 470, clamp((lt - 1.2) / .35), '#e07b39', rp[0], rp[1]);
 } });
 SHOTS.push({ start: T.drop, end: T.wide2, tr: 'cut', draw(ctx, lt, t) {
-  // land side of the hut: one by one they drop from the stilts to the mud
+  // land side of the hut: one at a time they drop from the platform to the mud, land crouched, and slip left
   const h = hh(t, 2);
-  const cam = { x: 90 + h[0], y: 840 + h[1], z: 1.7 };
-  station(ctx, t, cam, { hut: { backOpen: 1, gapGlow: .4 }, front: c => {
-    const drops = [['rai', 0], ['bia', .55], ['caio', 1.1]];
-    drops.forEach(([k, d], j) => {
-      const p = clamp((lt - d) / .45);
-      const x = 70 - j * 46, y0 = ST.hutFloor - 4, y1 = ST.ground + 14;
-      const y = p < 1 ? lerp(y0, y1, p * p) : y1;
-      const land = clamp((lt - d - .45) / .3);
-      const crouch = p < 1 ? .2 : .9 * (1 - land * .4);
-      const walk = Math.max(0, lt - d - .9) * 40;
-      person(c, { kind: k, x: x - walk, y, s: 150, flip: -1, crouch, lean: .3, hands: p < 1 ? { F: { sh: [.05, -.2] }, B: { sh: [-.05, -.2] } } : null, face: FEAR([1, 0]) , shadow: p >= 1,
-        feet: p < 1 ? { F: [.04, .03], B: [-.03, .05] } : gait(walk / 150, { stride: .1 }).feet });
-      if (k === 'bia' && p >= 1) pipoca(c, { x: x - walk + 4, y: y - 112, s: 42, flip: -1, t, arms: 'grip' });
-      if (k === 'bia' && p < 1) pipoca(c, { x: x + 4, y: y - 112, s: 42, flip: -1, t, arms: 'grip' });
+  const cam = { x: 80 + h[0], y: 830 + h[1], z: 1.75 };
+  station(ctx, t, cam, { noTrees: true, hut: { backOpen: 1 }, front: c => {
+    [['rai', 0, -40], ['bia', .6, 30], ['caio', 1.2, 100]].forEach(([k, d, xl]) => {
+      const p = clamp((lt - d) / .42);
+      if (lt < d) { return; }
+      const x0 = ST.hutX - 4, y0 = ST.hutFloor - 16, y1 = ST.ground + 12;
+      const land = clamp((lt - d - .42) / .25);
+      const walk = Math.max(0, lt - d - .75) * 45;
+      const x = lerp(x0, xl, p) - walk, y = p < 1 ? lerp(y0, y1, p * p) - Math.sin(p * Math.PI) * 18 : y1;
+      const crouch = p < 1 ? .15 : lerp(1.1, .7, land);
+      const g = gait(walk / 170, { stride: .1 });
+      person(c, { kind: k, x, y, s: 170, flip: -1, crouch, lean: p < 1 ? .1 : .35, shadow: p >= 1,
+        hands: p < 1 ? { F: { sh: [.12, -.22], elbowUp: 1 }, B: { sh: [-.1, -.2], elbowUp: 1 } } : { F: [.16, -.02], B: [.08, -.02] },
+        feet: p < 1 ? { F: [.05, -.02], B: [-.05, .02] } : (walk > 0 ? g.feet : { F: [.12, 0], B: [-.1, 0] }), face: FEAR([1, .2]) });
+      if (k === 'bia') pipoca(c, { x: x + 2, y: y - 170 * (p < 1 ? .5 : .42), s: 46, flip: -1, t, arms: 'grip' });
     });
   } });
   dawnGrade(ctx, .25);
-  const cp = proj(cam, 70 - 92 - Math.max(0, lt - 2.0) * 40, ST.ground - 120);
-  nameTag(ctx, 'CAIO', 'MEDIC · 27', 420, 520, clamp((lt - 1.2) / .35), '#4f8bd0', cp[0], cp[1]);
+  const w = Math.max(0, lt - 1.95) * 45;
+  const cp = proj(cam, 100 - w, ST.ground - 150);
+  nameTag(ctx, 'CAIO', 'MEDIC · 27', 520, 520, clamp((lt - 1.35) / .35), '#4f8bd0', cp[0], cp[1]);
 } });
 SHOTS.push({ start: T.wide2, end: T.edge, tr: 'cut', draw(ctx, lt, t) {
   // the same high wide: four small shapes slip from behind the hut into the trees; ripples still spreading
@@ -556,8 +567,8 @@ function relaxScene(ctx, t, lt, cam, o = {}) {
       propF: (cc, arm, R, w) => { if (w === 'behind') machete(cc, arm, 330, 1.7); } });
     const exh = o.exhale || 0;
     const B = person(c, { kind: 'bia', x: 400, y: RP.ground + 4, s: 350, flip: 1, crouch: exh * .12, lean: -.05 + exh * .06, hands: { F: [.1, -.02], B: [-.08, -.02] }, face: { eyes: exh > .5 ? 'happy' : 'normal', look: [1, 0], mouth: 'smile' } });
-    if (o.exhale) { c.save(); c.globalAlpha = clamp(exh * (1.4 - exh)) * .8; puff(c, B.head[0] + 80, B.head[1] + 30, 30, t, '#e6e9f0', 3, 1); c.restore(); }
-    pipoca(c, { x: B.arms.B[0][0] - 8, y: B.arms.B[0][1] + 8, s: 92, flip: 1, t, stiff: o.stiff || 0, wide: o.stiff > .5, look: o.stiff ? [1, .2] : [1, 0], peer: o.stiff || 0 });
+    if (o.exhale && o.exhale < 1.01 && !o.stiff) { c.save(); c.globalAlpha = clamp(exh * (1.4 - exh)) * .8; puff(c, B.head[0] + 80, B.head[1] + 30, 30, t, '#e6e9f0', 3, 1); c.restore(); }
+    pipoca(c, { x: B.arms.F[0][0] + 6, y: B.arms.F[0][1] + 10, s: 120, flip: 1, t, stiff: o.stiff || 0, wide: o.stiff > .5, look: o.stiff ? [1, .2] : [1, 0], peer: o.stiff || 0 });
     const cx = 640, cy = RP.ground + 26;
     person(c, { kind: 'caio', x: cx, y: cy, s: 360, crouch: 1.15, lean: .25, feet: { F: [.16, 0], B: [-.14, .02] }, hands: { F: { w: [cx + 40, cy + 30] }, B: { w: [cx + 10, cy + 34] } }, face: { turn: -.3, eyes: 'happy', look: [-1, 0], mouth: 'grin' } });
     bottle(c, cx + 30, cy + 40, 360, .5);
@@ -573,11 +584,9 @@ SHOTS.push({ start: T.relax, end: T.down, tr: 'cut', draw(ctx, lt, t) {
 SHOTS.push({ start: T.down, end: T.stiff, tr: 'cut', draw(ctx, lt, t) {
   // wider, downstream along the bank path: a grey figure sways toward them out of the dusk, unheard
   const h = hh(t, 2);
-  const cam = { x: 900 + h[0] + lt * 10, y: 880 + h[1], z: 1.0 + lt * .03 };
+  const cam = { x: 980 + h[0] + lt * 10, y: 860 + h[1], z: 1.1 + lt * .04 };
   rapids(ctx, t, cam, { mid: c => {
-    c.save(); c.globalAlpha = clamp(.35 + lt * .4);
-    quiet(c, { x: 1220 - lt * 80, y: RP.ground - 4, s: 330 + lt * 45, flip: -1, t, ph: .7, id: 3, dist: lt * 70 / 260, reach: .2, tilt: .38 });
-    c.restore();
+    quiet(c, { x: 1180 - lt * 90, y: RP.ground - 4, s: 420 + lt * 60, flip: -1, t, ph: .7, id: 3, dist: lt * 90 / 420, reach: .6, tilt: .4 });
   } });
   overlay(ctx, '#1c2a5a', .25, 'multiply');
   overlay(ctx, '#ff7a3a', .06, 'soft-light');
@@ -585,7 +594,7 @@ SHOTS.push({ start: T.down, end: T.stiff, tr: 'cut', draw(ctx, lt, t) {
 SHOTS.push({ start: T.stiff, end: T.final, tr: 'cut', draw(ctx, lt, t) {
   // back to the relaxed team; on "couldn't hear" Pipoca stiffens and stares downstream, past Caio
   const h = hh(t, 2);
-  const cam = { x: 470 + h[0], y: 880 + h[1], z: 1.25 + lt * .04 };
+  const cam = { x: 470 + h[0], y: 860 + h[1], z: 2.0 + lt * .05 };
   const st = clamp((t - wt(21, "couldn't") + .1) / .3);
   relaxScene(ctx, t, lt, cam, { exhale: 1, stiff: st });
 } });
@@ -596,7 +605,7 @@ SHOTS.push({ start: T.final, end: T.card, tr: 'cut', draw(ctx, lt, t) {
   const rise = kf(lt, [[.3, 0], [1.6, 1]]);
   const C = rig({ kind: 'caio', x: 470, y: RP.ground + 30, s: 560, crouch: 1.15, lean: .25, feet: { F: [.16, 0], B: [-.14, .02] } });
   const csh = C.arms.F[0];
-  hookScene(ctx, t, lt, cam, { walkerX: 830, hands: () => ({ F: { w: [lerp(800, csh[0] + 110, rise), lerp(RP.ground - 110, csh[1] - 80, rise)], elbowUp: 1 }, B: { sh: [-.02, .26] } }), caioMouth: 'smile' });
+  hookScene(ctx, t, lt, cam, { walkerX: 830, hands: () => ({ F: { w: [lerp(820, csh[0] + 165, rise), lerp(RP.ground - 90, csh[1] - 45, rise)], elbowUp: 1 }, B: { sh: [-.02, .26] } }), caioMouth: 'smile' });
   overlay(ctx, '#200008', .18 * clamp(lt / 1.5), 'multiply');
   const sp = proj(cam, 560, 820);
   chip(ctx, '2 m', 540, 470, { style: 'red', size: 52, align: 'center', a: clamp((lt - .5) / .25) });

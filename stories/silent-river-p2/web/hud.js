@@ -97,7 +97,7 @@ function choiceCard(ctx, lt) {
   ctx.font = '700 118px Poppins'; ctx.fillStyle = '#fff'; ctx.fillText('A, B OR C?', 540, 470);
   const opts = [['A', 'Cross the rapids now'], ['B', 'Climb the slope and sleep up high'], ['C', 'Throw a stone to draw it off']];
   opts.forEach(([k, txt], i) => {
-    const a = easeOut(clamp((lt - .25 - i * .18) / .35)); if (a <= 0) return;
+    const a = easeOut(clamp((lt - .12 - i * .07) / .3)); if (a <= 0) return;
     const y = 640 + i * 190, x = 80 + (1 - a) * 80;
     ctx.globalAlpha = a;
     rrect(ctx, x, y, 920, 160, 26); ctx.fillStyle = '#1c1a24'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.stroke();
@@ -106,8 +106,8 @@ function choiceCard(ctx, lt) {
     ctx.font = '700 44px Poppins'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
     const ls = wrapWords(ctx, txt, 700); ls.forEach((l, j) => ctx.fillText(l, x + 170, y + 80 + (j - (ls.length - 1) / 2) * 52));
   });
-  const a2 = easeOut(clamp((lt - 1.0) / .4)); ctx.globalAlpha = a2; ctx.textAlign = 'center';
+  const a2 = easeOut(clamp((lt - .35) / .25)); ctx.globalAlpha = a2; ctx.textAlign = 'center';
   ctx.font = '700 46px Poppins'; ctx.fillStyle = YEL; ctx.fillText('PART 3 TOMORROW', 540, 1270);
   ctx.restore();
-  chip(ctx, 'COMMENT A, B OR C ↓', 540, 1380, { size: 42, style: 'white', align: 'center', a: clamp((lt - 1.2) / .3) });
+  chip(ctx, 'COMMENT A, B OR C ↓', 540, 1380, { size: 42, style: 'white', align: 'center', a: clamp((lt - .4) / .25) });
 }

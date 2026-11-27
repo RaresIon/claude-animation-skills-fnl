@@ -256,6 +256,7 @@ function pipoca(ctx, o) {
   ellipse(ctx, .02, .04, .14, .135); ctx.fillStyle = '#f1dcb5'; ctx.fill();
   // black cap of fur
   ctx.beginPath(); ctx.arc(0, 0, .19, Math.PI * 1.08, Math.PI * 1.92); ctx.quadraticCurveTo(0, -.09, -.18, -.05); ctx.closePath(); ctx.fillStyle = '#1d1612'; ctx.fill();
+  if (o.stiff > .5) { ctx.lineCap = 'round'; for (const [a, l] of [[-2.2, .1], [-1.57, .12], [-.9, .1]]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * .25, Math.sin(a) * .25); ctx.lineTo(Math.cos(a) * (.25 + l), Math.sin(a) * (.25 + l)); ctx.lineWidth = .035; ctx.strokeStyle = '#e8463a'; ctx.stroke(); } }
   if (o.stiff) { ctx.strokeStyle = '#1d1612'; ctx.lineWidth = .02; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(i * .06, -.17); ctx.lineTo(i * .075, -.17 - .07 * o.stiff); ctx.stroke(); } }
   circle(ctx, 0, 0, .19); ctx.lineWidth = .03; ctx.strokeStyle = INK; ctx.stroke();
   // eyes

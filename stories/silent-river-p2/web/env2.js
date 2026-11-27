@@ -133,8 +133,9 @@ function station(ctx, t, cam, o = {}) {
   const r = rng(12); ctx.fillStyle = '#2f4a2c'; for (let i = 0; i < 40; i++) { ellipse(ctx, -100 + r() * 620, ST.hor + 60 + r() * 900, 20 + r() * 26, 6 + r() * 6); ctx.fill(); }
   ctx.restore();
   // treeline far left
-  tree(ctx, -40, ST.ground - 40, 520, 70, { seed: 4, cw: 300, leaf: '#1f3a2a', trunk: '#2e2219' });
-  tree(ctx, 60, ST.ground - 120, 420, 46, { seed: 7, cw: 220, leaf: '#244430', trunk: '#33261c' });
+  if (!o.noTrees) { tree(ctx, -40, ST.ground - 40, 520, 70, { seed: 4, cw: 300, leaf: '#1f3a2a', trunk: '#2e2219' });
+  tree(ctx, 60, ST.ground - 120, 420, 46, { seed: 7, cw: 220, leaf: '#244430', trunk: '#33261c' }); }
+  else { tree(ctx, -330, ST.ground - 30, 560, 80, { seed: 4, cw: 320, leaf: '#1f3a2a', trunk: '#2e2219' }); }
   if (o.behindHut) o.behindHut(ctx);
   hut(ctx, o.hut || {});
   dock(ctx, t);
