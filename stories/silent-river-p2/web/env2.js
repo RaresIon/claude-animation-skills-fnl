@@ -263,9 +263,10 @@ function rapidsWater(ctx, t, y0) {
   // rocks
   for (let i = 0; i < 9; i++) { const x = -200 + i * 170 + r() * 60, y = y0 + 80 + r() * 600, rw = 60 + r() * 60; ellipse(ctx, x, y, rw, rw * .5); fillStroke(ctx, '#3a3640', 5); ellipse(ctx, x - rw * .2, y - rw * .15, rw * .5, rw * .2); ctx.fillStyle = 'rgba(255,190,140,.25)'; ctx.fill();
     // white water piling on the rock
-    for (let k = 0; k < 5; k++) { const ph = (t * 2.2 + k * .23 + i * .37) % 1; ellipse(ctx, x - rw * (1.1 - ph * .2) + k * 10, y - rw * .3 + Math.sin(ph * 9) * 6, 26 * (1 - ph * .4), 12, 0); ctx.fillStyle = `rgba(240,245,250,${.85 - ph * .5})`; ctx.fill(); } }
+    for (let k = 0; k < 5; k++) { const ph = (t * 2.2 + k * .23 + i * .37) % 1; ellipse(ctx, x - rw * (1.1 - ph * .2) + k * 14, y - rw * .3 + Math.sin(ph * 9) * 6, 44 * (1 - ph * .4), 20, 0); ctx.fillStyle = `rgba(240,245,250,${.85 - ph * .5})`; ctx.fill(); } }
   // streaks of foam rushing right
-  for (let i = 0; i < 90; i++) { const yy = y0 + 10 + r() * 900; const sp = 260 + r() * 300; const x = ((r() * 2600 + t * sp) % 2600) - 900; const len = 40 + r() * 120; ctx.beginPath(); ctx.moveTo(x, yy); ctx.quadraticCurveTo(x + len / 2, yy - 8, x + len, yy); ctx.lineWidth = 3 + r() * 6; ctx.lineCap = 'round'; ctx.strokeStyle = `rgba(235,240,248,${.35 + r() * .5})`; ctx.stroke(); }
+  for (let i = 0; i < 14; i++) { const yy = y0 + 30 + i * 60 + Math.sin(t * 3 + i) * 8; ctx.beginPath(); for (let x = -900; x <= 2100; x += 40) { const k = Math.sin(x * .02 + t * 6 + i * 1.7) * 10; x === -900 ? ctx.moveTo(x, yy + k) : ctx.lineTo(x, yy + k); } ctx.lineWidth = 14 + (i % 3) * 6; ctx.strokeStyle = `rgba(235,242,250,${.28 + (i % 4) * .08})`; ctx.stroke(); }
+  for (let i = 0; i < 160; i++) { const yy = y0 + 10 + r() * 900; const sp = 260 + r() * 300; const x = ((r() * 2600 + t * sp) % 2600) - 900; const len = 40 + r() * 120; ctx.beginPath(); ctx.moveTo(x, yy); ctx.quadraticCurveTo(x + len / 2, yy - 8, x + len, yy); ctx.lineWidth = 3 + r() * 6; ctx.lineCap = 'round'; ctx.strokeStyle = `rgba(235,240,248,${.35 + r() * .5})`; ctx.stroke(); }
   // spray along the edge
   for (let i = 0; i < 40; i++) { const x = -900 + i * 75 + Math.sin(t * 5 + i) * 10, y = y0 + Math.sin(t * 7 + i * 1.7) * 6; circle(ctx, x, y, 10 + (i % 3) * 5); ctx.fillStyle = 'rgba(240,245,250,.8)'; ctx.fill(); }
 }

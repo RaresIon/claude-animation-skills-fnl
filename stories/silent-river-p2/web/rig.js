@@ -231,7 +231,6 @@ function infFace(ctx, hr, o) {
   ctx.beginPath(); ctx.moveTo(-.05, -.004); ctx.lineTo(-.02, -.01); ctx.lineTo(.01, -.006); ctx.lineTo(.045, -.012);
   ctx.quadraticCurveTo(.03, .012 + mo * .018, .0, .014 + mo * .02); ctx.quadraticCurveTo(-.035, .014 + mo * .012, -.05, -.004);
   fillStroke(ctx, '#140e10', .011);
-  ctx.fillStyle = '#d9d6c4'; for (const tx of [-.028, -.008, .014]) ctx.fillRect(tx, -.009, .012, .008);
   ctx.restore();
 }
 // ---------- Pipoca the capuchin ----------

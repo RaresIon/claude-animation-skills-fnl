@@ -8,7 +8,7 @@ def wt(li, w):
     for x in W:
         if x['line'] == li and x['w'].lower().strip('.,?!').startswith(w): return x['s']
     return Ls(li)
-HORN = wt(7, 'horn'); CARD = Le(21) + 1.45; END = CARD + 5.2
+HORN = wt(7, 'horn'); CARD = Le(21) + 1.45; END = CARD + 5.7
 T = dict(b2=Le(2) + .27, lab=7.4, stilts=10.3, clamp=15.2, squeak=17.45, snap=18.95, ladder=20.0, horn=20.95, dockwalk=23.3, dockend=25.45,
          under=27.7, boat=29.25, watch=31.25, backwin=32.75, drop=35.2, wide2=37.2, edge=39.0, map=40.6, trail=42.4, vine=45.3, freeze=47.6,
          far=50.55, creek=52.85, onward=54.85, hat=56.5, rai=59.55, rapids=61.4, relax=63.95, down=66.6, stiff=68.75, final=71.0)

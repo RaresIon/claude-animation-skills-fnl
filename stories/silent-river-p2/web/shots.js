@@ -6,7 +6,7 @@ const FEAR = (look = [0, 0], extra = {}) => Object.assign({ eyes: 'wide', browUp
 const shoulderPt = (R, k = 'F') => R.arms[k][0];
 const HORN = wt(7, 'horn');
 const CARD = Le(21) + 1.45;                 // twist image held, then the A/B/C card
-const END = CARD + 5.2;
+const END = CARD + 5.7;
 // shot boundaries (absolute seconds)
 const T = {
   h2: 2.2, b2: Le(2) + .27, lab: 7.4, stilts: 10.3, slit: 12.7, clamp: 15.2, squeak: 17.45, snap: 18.95, ladder: 20.0,
@@ -186,8 +186,8 @@ SHOTS.push({ start: T.squeak, end: T.snap, tr: 'cut', draw(ctx, lt, t) {
 } });
 SHOTS.push({ start: T.snap, end: T.ladder, tr: 'cut', draw(ctx, lt, t) {
   const h = hh(t, 4 + (lt > .2 ? 4 : 0));
-  const cam = { x: 480 + h[0], y: 1050 + h[1], z: 1.0 + lt * .05 };
-  slitView(ctx, t, c => { belowView(c, t, cam, { snap: T.snap + .2 }); dawnGrade(c, .35); }, { cx: 520, w: 380 });
+  const cam = { x: 480 + h[0], y: 1050 + h[1], z: lt < .2 ? 1.0 : 1.3 + (lt - .2) * .05 };
+  slitView(ctx, t, c => { belowView(c, t, cam, { snap: T.snap + .2 }); dawnGrade(c, .15); }, { cx: 520, w: 480 });
 } });
 SHOTS.push({ start: T.ladder, end: T.horn, tr: 'cut', draw(ctx, lt, t) {
   // the nearest one at the foot of the ladder, foot on the bottom rung, staring up: fills the frame
@@ -346,26 +346,34 @@ SHOTS.push({ start: T.backwin, end: T.drop, tr: 'cut', draw(ctx, lt, t) {
 SHOTS.push({ start: T.drop, end: T.wide2, tr: 'cut', draw(ctx, lt, t) {
   // land side of the hut: one at a time they drop from the platform to the mud, land crouched, and slip left
   const h = hh(t, 2);
-  const cam = { x: 80 + h[0], y: 830 + h[1], z: 1.75 };
+  const cam = { x: 110 + h[0], y: 790 + h[1], z: 2.3 };
   station(ctx, t, cam, { noTrees: true, hut: { backOpen: 1 }, front: c => {
-    [['rai', 0, -40], ['bia', .6, 30], ['caio', 1.2, 100]].forEach(([k, d, xl]) => {
-      const p = clamp((lt - d) / .42);
-      if (lt < d) { return; }
+    [['rai', 0, -10], ['bia', .55, 40], ['caio', 1.1, 90]].forEach(([k, d, xl]) => {
+      if (lt < d) return;
+      // out through the window (behind the wall), onto the ledge, then the drop
+      const out = clamp((lt - d) / .35);
+      const wxc = ST.hutX + 52, wyb = ST.hutTop + 128;
+      if (out < 1) {
+        c.save(); c.beginPath(); c.rect(-600, -600, 600 + ST.hutX + 22 + 60 * 0 + (out > .5 ? 2000 : 0), 2000); c.rect(ST.hutX + 22, ST.hutTop + 70, 60, 58); c.clip();
+        person(c, { kind: k, x: lerp(wxc, ST.hutX - 2, out), y: lerp(wyb + 60, ST.hutFloor - 16, out), s: 120, flip: -1, crouch: .6, lean: .4, face: FEAR([1, .2]), shadow: false });
+        c.restore(); return;
+      }
+      const p = clamp((lt - d - .35) / .4);
       const x0 = ST.hutX - 4, y0 = ST.hutFloor - 16, y1 = ST.ground + 12;
-      const land = clamp((lt - d - .42) / .25);
-      const walk = Math.max(0, lt - d - .75) * 45;
+      const land = clamp((lt - d - .75) / .25);
+      const walk = Math.max(0, lt - d - 1.05) * 40;
       const x = lerp(x0, xl, p) - walk, y = p < 1 ? lerp(y0, y1, p * p) - Math.sin(p * Math.PI) * 18 : y1;
       const crouch = p < 1 ? .15 : lerp(1.1, .7, land);
-      const g = gait(walk / 170, { stride: .1 });
-      person(c, { kind: k, x, y, s: 170, flip: -1, crouch, lean: p < 1 ? .1 : .35, shadow: p >= 1,
+      const g = gait(walk / 120, { stride: .1 });
+      person(c, { kind: k, x, y, s: 120, flip: -1, crouch, lean: p < 1 ? .1 : .35, shadow: p >= 1,
         hands: p < 1 ? { F: { sh: [.12, -.22], elbowUp: 1 }, B: { sh: [-.1, -.2], elbowUp: 1 } } : { F: [.16, -.02], B: [.08, -.02] },
         feet: p < 1 ? { F: [.05, -.02], B: [-.05, .02] } : (walk > 0 ? g.feet : { F: [.12, 0], B: [-.1, 0] }), face: FEAR([1, .2]) });
-      if (k === 'bia') pipoca(c, { x: x + 2, y: y - 170 * (p < 1 ? .5 : .42), s: 46, flip: -1, t, arms: 'grip' });
+      if (k === 'bia') pipoca(c, { x: x + 2, y: y - 120 * (p < 1 ? .5 : .42), s: 32, flip: -1, t, arms: 'grip' });
     });
   } });
   dawnGrade(ctx, .25);
-  const w = Math.max(0, lt - 1.95) * 45;
-  const cp = proj(cam, 100 - w, ST.ground - 150);
+  const w = Math.max(0, lt - 2.15) * 40;
+  const cp = proj(cam, 90 - w, ST.ground - 110);
   nameTag(ctx, 'CAIO', 'MEDIC · 27', 520, 520, clamp((lt - 1.35) / .35), '#4f8bd0', cp[0], cp[1]);
 } });
 SHOTS.push({ start: T.wide2, end: T.edge, tr: 'cut', draw(ctx, lt, t) {
@@ -395,11 +403,11 @@ SHOTS.push({ start: T.edge, end: T.map, tr: 'cut', draw(ctx, lt, t) {
   tree(ctx, 80, 1240, 1400, 150, { seed: 3, cw: 600, leaf: '#1a3024', trunk: '#33261c', buttress: true });
   const walk = Math.max(0, lt - 1.15) * 120;
   const g = gait(walk / 520, { stride: .14 });
-  const RR = person(ctx, { kind: 'rai', x: 560 + walk, y: 1240, s: 520, flip: 1, feet: walk ? g.feet : null, bob: g.bob, hands: { F: [.12, -.04], B: [-.06, -.04] }, face: { eyes: 'normal', look: [1, 0], mouth: 'flat', browAng: .3, browUp: -.5 },
+  const RR = person(ctx, { kind: 'rai', x: 560 + walk, y: 1240, s: 520, flip: 1, feet: walk ? g.feet : null, bob: g.bob, hands: { F: [.12, -.04], B: [-.06, -.04] }, face: { eyes: 'normal', look: [1, 0], mouth: 'flat', browAng: .3, browUp: -.5, turn: .9 },
     propF: (c, arm, R, when) => { if (when === 'behind') machete(c, arm, 520, 1.9); } });
   const tch = kf(lt, [[.35, 0], [.75, 1], [1.1, 1], [1.4, 0]]);
   const elb = RR.arms.B[1];
-  person(ctx, { kind: 'bia', x: 330, y: 1250, s: 500, flip: 1, hands: { F: { w: [lerp(420, elb[0] - 6, tch), lerp(1080, elb[1] + 6, tch)] }, B: [-.05, -.04] }, face: { eyes: 'normal', look: [1, 0], mouth: 'flat', browUp: .6, browAng: -.2 } });
+  person(ctx, { kind: 'bia', x: 330, y: 1250, s: 500, flip: 1, hands: { F: { w: [lerp(420, elb[0] - 6, tch), lerp(1080, elb[1] + 6, tch)] }, B: [-.05, -.04] }, face: { eyes: 'normal', look: [1, 0], mouth: 'flat', browUp: .6, browAng: -.2, turn: .9 } });
   pipoca(ctx, { x: 300, y: 1250 - 500 * .54, s: 120, flip: 1, t, look: [1, 0] });
   dawnGrade(ctx, .25);
 } });
@@ -418,9 +426,9 @@ function team(ctx, t, x0, o = {}) {
     const still = o.freeze;
     const face = still ? FEAR([o.lookDir || 1, 0], { mouth: 'flat' }) : (o.face && o.face[k]) || { eyes: 'normal', look: [1, 0], mouth: 'flat' };
     const R = person(ctx, { kind: k, x, y, s, flip: 1, crouch: o.crouch || (still ? .25 : .1), lean: o.lean != null ? o.lean : .08, feet: still ? { F: [.08, 0], B: [-.07, 0] } : g.feet, bob: still ? 0 : g.bob,
-      headTilt: still ? (k === 'rai' ? -.25 : .25) : 0, face, sweat: still ? .8 : 0,
+      headTilt: still ? (k === 'rai' ? -.4 : .4) : 0, palm: still && k === 'rai' ? { F: 1 } : null, face, sweat: still ? .8 : 0,
       hands: k === 'rai' ? (o.raiHands || { F: [.16, -.1], B: [-.06, -.05] }) : null,
-      propF: k === 'rai' ? (c, arm, R, w) => { if (w === 'behind') machete(c, arm, s, o.macheteAng); } : null });
+      propF: k === 'rai' && !still ? (c, arm, R, w) => { if (w === 'behind') machete(c, arm, s, o.macheteAng); } : null });
     out[k] = R;
     if (k === 'bia' && !o.noPip) pipoca(ctx, { x: R.arms.B[0][0] - .03 * s, y: R.arms.B[0][1] + .02 * s, s: s * .28, flip: 1, t, look: [1, 0], stiff: still ? 1 : 0, wide: still });
   });
@@ -453,7 +461,7 @@ SHOTS.push({ start: T.freeze, end: T.far, tr: 'cut', draw(ctx, lt, t) {
   // they stop to listen: all four freeze, heads tilted; Rai's flat hand up
   const h = hh(t, 1.5);
   const cam = { x: 520 + h[0], y: 900 + h[1], z: 1.35 + lt * .03 };
-  trail(ctx, t, cam, { front: c => team(c, t, 760, { dist: 2.2, freeze: lt > .35, raiHands: lt > .35 ? { F: [.16, -.1], B: { sh: [.14, -.3], elbowUp: 1 } } : null, lookDir: -1 }) });
+  trail(ctx, t, cam, { front: c => team(c, t, 760, { dist: 2.2, freeze: lt > .35, raiHands: lt > .35 ? { F: { sh: [.1, -.3], elbowUp: 1 }, B: [-.06, -.05] } : null, lookDir: -1 }) });
   overlay(ctx, '#203020', .15, 'multiply');
 } });
 SHOTS.push({ start: T.far, end: T.creek, tr: 'cut', draw(ctx, lt, t) {
