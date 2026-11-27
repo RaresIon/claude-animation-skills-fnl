@@ -83,8 +83,8 @@ function wrapWords(ctx, str, maxW) {
 }
 // series + clock HUD
 function hud(ctx, t, clock) {
-  chip(ctx, 'SILENT RIVER · PART 2', 70, 250, { size: 30, style: 'red' });
-  chip(ctx, `DAY 1 · ${clock} · RIO NEGRO, BRAZIL`, 70, 316, { size: 30, style: 'dark', dot: true, t });
+  chip(ctx, 'SILENT RIVER · PART 2', 70, 250, { size: 34, style: 'red' });
+  chip(ctx, `DAY 1 · ${clock} · RIO NEGRO, BRAZIL`, 70, 324, { size: 34, style: 'dark', dot: true, t });
 }
 // the choice card (never narrated)
 function choiceCard(ctx, lt) {

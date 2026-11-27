@@ -18,8 +18,9 @@ const CHUNKS = (() => {
   // 3 words at a time within each voiced sentence (no orphans: 4 -> 2+2, 7 -> 3+2+2)
   const lines = []; WORDS.forEach(w => { (lines[w.line] = lines[w.line] || []).push(w); });
   const ch = [];
-  lines.forEach(p => { if (!p) return; let sizes = []; let n = p.length; while (n > 0) { sizes.push(Math.min(3, n)); n -= 3; } if (sizes.length > 1 && sizes[sizes.length - 1] === 1) { sizes[sizes.length - 1] = 2; sizes[sizes.length - 2] = 2; }
-    let i = 0; sizes.forEach(k => { const ws = p.slice(i, i + k); i += k; ch.push({ words: ws, s: ws[0].s, e: ws[ws.length - 1].e }); }); });
+  // split each voiced line at sentence ends, then 3 words at a time
+  lines.forEach(L => { if (!L) return; const sents = []; let cur = []; L.forEach(w => { cur.push(w); if (/[.?!]$/.test(w.w)) { sents.push(cur); cur = []; } }); if (cur.length) sents.push(cur);
+    sents.forEach(p => { for (let i = 0; i < p.length; i += 3) { const ws = p.slice(i, i + 3); ch.push({ words: ws, s: ws[0].s, e: ws[ws.length - 1].e }); } }); });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .6 ? n.s : c.e + .3; });
   const EMPH = window.EMPH || [];
   ch.forEach(c => {

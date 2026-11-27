@@ -227,7 +227,7 @@ function trail(ctx, t, cam, o = {}) {
   ctx.fillStyle = mid ? '#6a5a36' : '#4e4430'; ctx.fillRect(-900, TR.ground - 10, 3000, 80);
   ctx.beginPath(); ctx.moveTo(-900, TR.ground - 10); ctx.lineTo(2100, TR.ground - 10); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
   // creek
-  const cg = ctx.createLinearGradient(0, TR.creekTop, 0, TR.creekTop + 200); cg.addColorStop(0, '#5a3e24'); cg.addColorStop(1, '#24170d'); ctx.fillStyle = cg; ctx.fillRect(-900, TR.creekTop, 3000, 200);
+  const cg = ctx.createLinearGradient(0, TR.creekTop, 0, TR.creekTop + 200); cg.addColorStop(0, '#6f8a8c'); cg.addColorStop(.25, '#2c3236'); cg.addColorStop(1, '#141618'); ctx.fillStyle = cg; ctx.fillRect(-900, TR.creekTop, 3000, 200);
   ctx.lineCap = 'round'; const r = rng(3);
   for (let i = 0; i < 34; i++) { const x = ((r() * 2400 + t * 70) % 2400) - 900, y = TR.creekTop + 14 + r() * 170; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 35, y - 5, x + 70 + r() * 40, y); ctx.lineWidth = 3 + r() * 3; ctx.strokeStyle = `rgba(240,220,180,${.3 + r() * .35})`; ctx.stroke(); }
   line(ctx, -900, TR.creekTop, 2100, TR.creekTop, 5);

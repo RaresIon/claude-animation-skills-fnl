@@ -43,7 +43,7 @@ function hookScene(ctx, t, lt, cam, o = {}) {
       // the walker: a step behind Caio, swaying, arms at its sides (hand rises only in the final image)
       const wx = o.walkerX || 680, wy = RP.ground - 80;
       const R = quiet(c, { x: wx, y: wy, s: o.ws || 640, flip: -1, t, ph: .7, id: 3, reach: 0, tilt: .38, lean: .16, turn: .45,
-        hands: o.hands ? o.hands() : null, claw: { F: o.hands ? 1 : .3, B: .2 } });
+        hands: o.hands ? o.hands() : null, claw: { F: o.hands ? 1 : .3, B: .2 }, clawScale: o.hands ? { F: 1.7 } : null });
       if (o.walkerR) o.walkerR(R);
       // Caio kneeling at the edge, facing the water (the camera), filling a bottle
       const cx = 470, cy = RP.ground + 30;
@@ -110,7 +110,6 @@ SHOTS.push({ start: T.lab, end: T.stilts, tr: 'cut', draw(ctx, lt, t) {
   const hp = proj(cam, B.head[0], B.head[1] - 120);
   nameTag(ctx, 'BIA', 'ECOLOGIST · 41', 420, 500, clamp((lt - .6) / .35), '#86a982', hp[0], hp[1]);
   const np = proj(cam, kn[0] + 10, kn[1] - 20);
-  chip(ctx, '06:29', np[0] + 70, np[1] + 70, { size: 28, style: 'white', a: clamp((lt - 1.4) / .3) });
 } });
 // low angle under the stilts: grey legs and hands drifting past, close
 SHOTS.push({ start: T.stilts, end: T.slit, tr: 'cut', draw(ctx, lt, t) {
@@ -331,7 +330,7 @@ SHOTS.push({ start: T.backwin, end: T.drop, tr: 'cut', draw(ctx, lt, t) {
     const pk = kf(lt, [[1.6, 0], [2.2, 1]]);
     if (lt > 1.5) {
       const px = lerp(wx + 40, wx + 2, pk), py = wy + wh + 2 - Math.sin(pk * Math.PI) * 10;
-      pipoca(c, { x: px, y: py, s: 30, flip: -1, t, look: [1, .5], arms: 'grip' });
+      pipoca(c, { x: px, y: py, s: 42, flip: -1, t, look: [1, .5], arms: 'grip' });
       // Bia's arms reach out of the window, holding her (her body stays inside)
       c.save(); c.beginPath(); c.rect(wx, wy, ww, wh); c.clip();
       person(c, { kind: 'bia', x: wx + 52, y: wy + 120, s: 120, flip: -1, lean: .3, hands: { F: { w: [px + 6, py - 6] }, B: { w: [px + 12, py - 2] } }, face: FEAR([1, .4]), shadow: false });
@@ -491,7 +490,7 @@ SHOTS.push({ start: T.creek, end: T.onward, tr: 'cut', draw(ctx, lt, t) {
   ctx.fillStyle = '#3a3a26'; ctx.fillRect(-600, 960, 2400, 80);
   const x = 800 + Math.sin(lt * .9) * 40 + Math.max(0, lt - 1.4) * 160;
   quiet(ctx, { x, y: 1000, s: 430, flip: lt > 1.4 ? 1 : -1, t, ph: 5, id: 6, dist: lt > 1.4 ? (lt - 1.4) * .4 : null, reach: .65, tilt: .4, turn: .5 });
-  { const cg = ctx.createLinearGradient(0, 1035, 0, 1295); cg.addColorStop(0, '#5a3e24'); cg.addColorStop(1, '#24170d'); ctx.fillStyle = cg; ctx.fillRect(-600, 1035, 2400, 260);
+  { const cg = ctx.createLinearGradient(0, 1035, 0, 1295); cg.addColorStop(0, '#6f8a8c'); cg.addColorStop(.25, '#2c3236'); cg.addColorStop(1, '#141618'); ctx.fillStyle = cg; ctx.fillRect(-600, 1035, 2400, 260);
     const rr = rng(4); ctx.lineCap = 'round'; for (let i = 0; i < 22; i++) { const xx = ((rr() * 2000 + t * 70) % 2000) - 500, yy = 1045 + rr() * 230; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.quadraticCurveTo(xx + 30, yy - 4, xx + 70, yy); ctx.lineWidth = 3 + rr() * 3; ctx.strokeStyle = `rgba(240,220,180,${.3 + rr() * .35})`; ctx.stroke(); } }
   ctx.strokeStyle = 'rgba(220,200,170,.25)'; ctx.lineWidth = 3; for (let i = 0; i < 8; i++) { const xx = ((i * 230 + t * 30) % 1600) - 300; ctx.beginPath(); ctx.moveTo(xx, 1050 + i * 12); ctx.lineTo(xx + 60, 1050 + i * 12); ctx.stroke(); }
   applyCam(ctx, cam, 1);
@@ -572,7 +571,7 @@ function relaxScene(ctx, t, lt, cam, o = {}) {
   rapids(ctx, t, cam, { mid: c => {
     // Rai at the foot of the slope, talking at normal volume; Bia breathing out; Caio kneeling at the edge
     const talk = o.talk;
-    person(c, { kind: 'rai', x: 140, y: RP.ground - 6, s: 330, flip: 1, hands: { F: [.16, -.12], B: [-.06, -.05] }, face: { eyes: 'normal', look: [1, 0], mouth: 'smile', talk: talk ? t : null },
+    person(c, { kind: 'rai', x: 40, y: RP.ground - 26, s: 310, flip: 1, hands: { F: [.16, -.12], B: [-.06, -.05] }, face: { eyes: 'normal', look: [1, 0], mouth: 'smile', talk: talk ? t : null },
       propF: (cc, arm, R, w) => { if (w === 'behind') machete(cc, arm, 330, 1.7); } });
     const exh = o.exhale || 0;
     const B = person(c, { kind: 'bia', x: 400, y: RP.ground + 4, s: 350, flip: 1, crouch: exh * .12, lean: -.05 + exh * .06, hands: { F: [.1, -.02], B: [-.08, -.02] }, face: { eyes: exh > .5 ? 'happy' : 'normal', look: [1, 0], mouth: 'smile' } });
@@ -596,9 +595,10 @@ SHOTS.push({ start: T.down, end: T.stiff, tr: 'cut', draw(ctx, lt, t) {
   const cam = { x: 1150 + h[0] - lt * 30, y: 900 + h[1], z: .85 + lt * .05 };
   rapids(ctx, t, cam, { mid: c => {
     // the team, small, far upstream at the left; the path leads right into the dark
-    person(c, { kind: 'rai', x: 330, y: RP.ground - 4, s: 150, flip: 1 });
-    person(c, { kind: 'bia', x: 470, y: RP.ground, s: 155, flip: 1 });
-    person(c, { kind: 'caio', x: 560, y: RP.ground + 12, s: 160, crouch: 1.1, lean: .25 });
+    person(c, { kind: 'rai', x: 640, y: RP.ground - 8, s: 140, flip: 1 });
+    person(c, { kind: 'bia', x: 760, y: RP.ground, s: 150, flip: 1 });
+    pipoca(c, { x: 748, y: RP.ground - 78, s: 38, flip: 1, t });
+    person(c, { kind: 'caio', x: 850, y: RP.ground + 12, s: 155, crouch: 1.1, lean: .25 });
     const g = c.createLinearGradient(1300, 0, 2000, 0); g.addColorStop(0, 'rgba(10,12,30,0)'); g.addColorStop(1, 'rgba(10,12,30,.75)'); c.fillStyle = g; c.fillRect(1300, -500, 900, 2600);
     quiet(c, { x: 1640 - lt * 110, y: RP.ground - 4, s: 330 + lt * 50, flip: -1, t, ph: .7, id: 3, dist: lt * 110 / 330, reach: .6, tilt: .42 });
   } });

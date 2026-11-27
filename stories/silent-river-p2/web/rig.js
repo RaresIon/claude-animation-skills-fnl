@@ -142,7 +142,7 @@ function person(ctx, o) {
 }
 function handDot(ctx, R, k, ink) {
   const h = R.arms[k][2], s = R.s, o = R.o;
-  if (o.kind === 'inf' && o.claw && o.claw[k]) { infHand(ctx, h, R.arms[k][1], s, o.claw[k]); return; }
+  if (o.kind === 'inf' && o.claw && o.claw[k]) { infHand(ctx, h, R.arms[k][1], s * ((o.clawScale && o.clawScale[k]) || 1), o.claw[k]); return; }
   if (o.palm && o.palm[k]) { // open palm (covering a mouth): an oval with fingers, joined to the wrist
     const e = R.arms[k][1]; const a = Math.atan2(h[1] - e[1], h[0] - e[0]);
     ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(a);
@@ -225,13 +225,11 @@ function infFace(ctx, hr, o) {
     ellipse(ctx, x, y + .006, rr, rr * .62, sd * -.12); ctx.fillStyle = '#f2f6ef'; ctx.fill(); ctx.restore();
     ellipse(ctx, x, y + .006, rr, rr * .62, sd * -.12); ctx.lineWidth = .011; ctx.strokeStyle = INK; ctx.stroke();
   }
+  // slack, down-turned, barely open: nothing in it reads as a smile
   const mo = fc.mouth != null ? fc.mouth : .5;
-  const mx = turn * .06 + .006, my = .11;
-  ctx.save(); ctx.translate(mx, my); ctx.rotate(-.18);
-  ctx.beginPath(); ctx.moveTo(-.05, -.004); ctx.lineTo(-.02, -.01); ctx.lineTo(.01, -.006); ctx.lineTo(.045, -.012);
-  ctx.quadraticCurveTo(.03, .012 + mo * .018, .0, .014 + mo * .02); ctx.quadraticCurveTo(-.035, .014 + mo * .012, -.05, -.004);
-  fillStroke(ctx, '#140e10', .011);
-  ctx.restore();
+  const mx = turn * .06 + .006, my = .12;
+  ctx.beginPath(); ctx.moveTo(mx - .042, my + .014); ctx.quadraticCurveTo(mx, my - .012, mx + .042, my + .016);
+  ctx.quadraticCurveTo(mx, my + .004 + mo * .016, mx - .042, my + .014); fillStroke(ctx, '#140e10', .012);
 }
 // ---------- Pipoca the capuchin ----------
 // sits at (x,y) = seat point; s = size (about 1/3 of a person). returns mouth + hands for contact.
@@ -304,7 +302,7 @@ function quiet(ctx, o) {
       F: { sh: [lerp(.02, .23, r) + Math.sin(t * 1.4 + ph) * .01, lerp(.26, .03, r)] },
       B: { sh: [lerp(-.03, .18, r), lerp(.26, .08, r) + Math.sin(t * 1.2 + ph) * .01] },
     },
-    claw: { F: .5, B: .4 },
+    claw: o.claw || { F: .5, B: .4 }, clawScale: o.clawScale,
     look2: { shirt: INF_SHIRTS[(o.id || 0) % INF_SHIRTS.length] },
     face: { turn: o.turn != null ? o.turn : .35, mouth: .45 + Math.sin(t * .9 + ph) * .12 },
   });
