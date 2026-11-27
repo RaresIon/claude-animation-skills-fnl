@@ -41,7 +41,7 @@ function hookScene(ctx, t, lt, cam, o = {}) {
   rapids(ctx, t, cam, {
     mid: c => {
       // the walker: a step behind Caio, swaying, arms at its sides (hand rises only in the final image)
-      const wx = o.walkerX || 740, wy = RP.ground - 70;
+      const wx = o.walkerX || 680, wy = RP.ground - 80;
       const R = quiet(c, { x: wx, y: wy, s: o.ws || 640, flip: -1, t, ph: .7, id: 3, reach: 0, tilt: .38, lean: .16, turn: .45,
         hands: o.hands ? o.hands() : null, claw: { F: o.hands ? 1 : .3, B: .2 } });
       if (o.walkerR) o.walkerR(R);
@@ -129,7 +129,7 @@ SHOTS.push({ start: T.stilts, end: T.slit, tr: 'cut', draw(ctx, lt, t) {
   const nx = kf(lt, [[0, 1250], [2.4, 640]], x => x);
   quiet(ctx, { x: nx, y: 2350, s: 1700, flip: -1, t, ph: 1, id: 0, dist: (1250 - nx) / 1700, reach: .75, tilt: .4 });
   dawnGrade(ctx, .3);
-  chip(ctx, 'OUTSIDE 7', 540, 1540, { style: 'red', size: 36, align: 'center', a: clamp((lt - .2) / .3) });
+  chip(ctx, 'OUTSIDE 7', 540, 470, { style: 'red', size: 40, align: 'center', a: clamp((lt - .2) / .3) });
 } });
 // through the gap in the shutter, looking down at them drifting below
 function belowView(ctx, t, cam, o = {}) {
@@ -483,19 +483,20 @@ SHOTS.push({ start: T.creek, end: T.onward, tr: 'cut', draw(ctx, lt, t) {
   ctx.fillStyle = '#3a3a26'; ctx.fillRect(-600, 960, 2400, 80);
   const x = 800 + Math.sin(lt * .9) * 40 + Math.max(0, lt - 1.4) * 160;
   quiet(ctx, { x, y: 1000, s: 430, flip: lt > 1.4 ? 1 : -1, t, ph: 5, id: 6, dist: lt > 1.4 ? (lt - 1.4) * .4 : null, reach: .65, tilt: .4, turn: .5 });
-  ctx.fillStyle = '#130d09'; ctx.fillRect(-600, 1035, 2400, 120);
+  { const cg = ctx.createLinearGradient(0, 1035, 0, 1295); cg.addColorStop(0, '#5a3e24'); cg.addColorStop(1, '#24170d'); ctx.fillStyle = cg; ctx.fillRect(-600, 1035, 2400, 260);
+    const rr = rng(4); ctx.lineCap = 'round'; for (let i = 0; i < 22; i++) { const xx = ((rr() * 2000 + t * 70) % 2000) - 500, yy = 1045 + rr() * 230; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.quadraticCurveTo(xx + 30, yy - 4, xx + 70, yy); ctx.lineWidth = 3 + rr() * 3; ctx.strokeStyle = `rgba(240,220,180,${.3 + rr() * .35})`; ctx.stroke(); } }
   ctx.strokeStyle = 'rgba(220,200,170,.25)'; ctx.lineWidth = 3; for (let i = 0; i < 8; i++) { const xx = ((i * 230 + t * 30) % 1600) - 300; ctx.beginPath(); ctx.moveTo(xx, 1050 + i * 12); ctx.lineTo(xx + 60, 1050 + i * 12); ctx.stroke(); }
   applyCam(ctx, cam, 1);
-  ctx.fillStyle = '#2e2a1c'; ctx.fillRect(-600, 1150, 2400, 1200);
+  ctx.fillStyle = '#2e2a1c'; ctx.fillRect(-600, 1260, 2400, 1200);
   // team crouched behind the root, peeking, terrified
   const peek = Math.sin(t * 2) * 4;
-  person(ctx, { kind: 'caio', x: 80, y: 1320, s: 440, flip: 1, crouch: 1.2, lean: .25, face: FEAR([1, -.3], { mouth: 'o' }), sweat: 1, hands: { F: [.2, -.15], B: [.16, -.1] } });
-  const B = person(ctx, { kind: 'bia', x: 270, y: 1325 + peek, s: 460, flip: 1, crouch: 1.2, lean: .2, face: FEAR([1, -.3]), sweat: .8, hands: { F: [.24, -.2], B: [.18, -.12] } });
+  person(ctx, { kind: 'caio', x: 80, y: 1430, s: 440, flip: 1, crouch: 1.2, lean: .25, face: FEAR([1, -.3], { mouth: 'o' }), sweat: 1, hands: { F: [.2, -.15], B: [.16, -.1] } });
+  const B = person(ctx, { kind: 'bia', x: 270, y: 1435 + peek, s: 460, flip: 1, crouch: 1.2, lean: .2, face: FEAR([1, -.3]), sweat: .8, hands: { F: [.24, -.2], B: [.18, -.12] } });
   pipoca(ctx, { x: B.arms.B[0][0] - 10, y: B.arms.B[0][1] + 10, s: 120, flip: 1, t, wide: true, stiff: 1, look: [1, -.3] });
-  person(ctx, { kind: 'rai', x: 470, y: 1330, s: 460, flip: 1, crouch: 1.2, lean: .2, face: { eyes: 'wide', look: [1, -.3], mouth: 'flat', browAng: .25 }, hands: { F: [.24, -.2], B: [.16, -.1] } });
+  person(ctx, { kind: 'rai', x: 470, y: 1440, s: 460, flip: 1, crouch: 1.2, lean: .2, face: { eyes: 'wide', look: [1, -.3], mouth: 'flat', browAng: .25 }, hands: { F: [.24, -.2], B: [.16, -.1] } });
   // the buttress root, foreground
-  ctx.beginPath(); ctx.moveTo(-200, 1560); ctx.quadraticCurveTo(250, 1150, 620, 1210); ctx.quadraticCurveTo(900, 1260, 1250, 1500); ctx.lineTo(1250, 2200); ctx.lineTo(-200, 2200); ctx.closePath(); fillStroke(ctx, '#4a3626', 7);
-  ctx.strokeStyle = 'rgba(20,10,5,.4)'; ctx.lineWidth = 5; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-100 + i * 250, 1500); ctx.quadraticCurveTo(200 + i * 200, 1250, 700 + i * 120, 1210 + i * 10); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-200, 1670); ctx.quadraticCurveTo(250, 1260, 620, 1320); ctx.quadraticCurveTo(900, 1370, 1250, 1610); ctx.lineTo(1250, 2200); ctx.lineTo(-200, 2200); ctx.closePath(); fillStroke(ctx, '#4a3626', 7);
+  ctx.strokeStyle = 'rgba(20,10,5,.4)'; ctx.lineWidth = 5; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-100 + i * 250, 1610); ctx.quadraticCurveTo(200 + i * 200, 1360, 700 + i * 120, 1320 + i * 10); ctx.stroke(); }
   overlay(ctx, '#1a2418', .18, 'multiply');
   const p = proj({ x: cam.x, y: cam.y, z: cam.z }, 540, 960);
   chip(ctx, '25 m', 540, 520, { style: 'red', size: 44, align: 'center', a: clamp((lt - .3) / .25) });
@@ -582,33 +583,34 @@ SHOTS.push({ start: T.relax, end: T.down, tr: 'cut', draw(ctx, lt, t) {
   relaxScene(ctx, t, lt, cam, { talk: lt < 1.6, exhale: kf(lt, [[1.0, 0], [2.0, 1]]) });
 } });
 SHOTS.push({ start: T.down, end: T.stiff, tr: 'cut', draw(ctx, lt, t) {
-  // wider, downstream along the bank path: a grey figure sways toward them out of the dusk, unheard
+  // wider, low, downstream along the bank path at right: a grey figure lurches toward them out of the dusk, unheard
   const h = hh(t, 2);
-  const cam = { x: 980 + h[0] + lt * 10, y: 860 + h[1], z: 1.1 + lt * .04 };
+  const cam = { x: 1150 + h[0] - lt * 30, y: 900 + h[1], z: .85 + lt * .05 };
   rapids(ctx, t, cam, { mid: c => {
-    quiet(c, { x: 1180 - lt * 90, y: RP.ground - 4, s: 420 + lt * 60, flip: -1, t, ph: .7, id: 3, dist: lt * 90 / 420, reach: .6, tilt: .4 });
+    // the team, small, far upstream at the left; the path leads right into the dark
+    person(c, { kind: 'rai', x: 330, y: RP.ground - 4, s: 150, flip: 1 });
+    person(c, { kind: 'bia', x: 470, y: RP.ground, s: 155, flip: 1 });
+    person(c, { kind: 'caio', x: 560, y: RP.ground + 12, s: 160, crouch: 1.1, lean: .25 });
+    const g = c.createLinearGradient(1300, 0, 2000, 0); g.addColorStop(0, 'rgba(10,12,30,0)'); g.addColorStop(1, 'rgba(10,12,30,.75)'); c.fillStyle = g; c.fillRect(1300, -500, 900, 2600);
+    quiet(c, { x: 1640 - lt * 110, y: RP.ground - 4, s: 330 + lt * 50, flip: -1, t, ph: .7, id: 3, dist: lt * 110 / 330, reach: .6, tilt: .42 });
   } });
-  overlay(ctx, '#1c2a5a', .25, 'multiply');
-  overlay(ctx, '#ff7a3a', .06, 'soft-light');
+  overlay(ctx, '#1c2a5a', .3, 'multiply');
 } });
 SHOTS.push({ start: T.stiff, end: T.final, tr: 'cut', draw(ctx, lt, t) {
   // back to the relaxed team; on "couldn't hear" Pipoca stiffens and stares downstream, past Caio
   const h = hh(t, 2);
-  const cam = { x: 470 + h[0], y: 860 + h[1], z: 2.0 + lt * .05 };
+  const cam = { x: 520 + h[0], y: 850 + h[1], z: lerp(2.0, 2.7, easeOut(clamp((t - wt(21, "couldn't")) / .5))) };
   const st = clamp((t - wt(21, "couldn't") + .1) / .3);
   relaxScene(ctx, t, lt, cam, { exhale: 1, stiff: st });
 } });
 SHOTS.push({ start: T.final, end: T.card, tr: 'cut', draw(ctx, lt, t) {
-  // the twist image: the walker a step behind Caio, its grey hand rising toward his shoulder. Hold.
-  const h = hh(t, 1.5);
-  const cam = { x: 600 + h[0], y: 780 + h[1], z: .98 + lt * .06 };
-  const rise = kf(lt, [[.3, 0], [1.6, 1]]);
-  const C = rig({ kind: 'caio', x: 470, y: RP.ground + 30, s: 560, crouch: 1.15, lean: .25, feet: { F: [.16, 0], B: [-.14, .02] } });
-  const csh = C.arms.F[0];
-  hookScene(ctx, t, lt, cam, { walkerX: 830, hands: () => ({ F: { w: [lerp(820, csh[0] + 165, rise), lerp(RP.ground - 90, csh[1] - 45, rise)], elbowUp: 1 }, B: { sh: [-.02, .26] } }), caioMouth: 'smile' });
-  overlay(ctx, '#200008', .18 * clamp(lt / 1.5), 'multiply');
-  const sp = proj(cam, 560, 820);
-  chip(ctx, '2 m', 540, 470, { style: 'red', size: 52, align: 'center', a: clamp((lt - .5) / .25) });
+  // the twist image, new beyond the preview: a step behind Caio, the grey hand rises to a hand-span from his shoulder. Hold.
+  const h = hh(t, 1.2);
+  const cam = { x: 590 + h[0], y: 790 + h[1], z: 1.3 + lt * .07 };
+  const rise = kf(lt, [[.15, 0], [1.1, 1]], easeOut);
+  hookScene(ctx, t, lt, cam, { walkerX: 680, hands: () => ({ F: { w: [lerp(650, 735, rise), lerp(RP.ground - 40, 705, rise)], elbowUp: 1 }, B: { sh: [.12, .14] } }), caioMouth: 'smile' });
+  overlay(ctx, '#200008', .22 * clamp(lt / 1.2), 'multiply');
+  chip(ctx, '2 m', 230, 620, { style: 'red', size: 52, align: 'center', a: clamp((lt - .4) / .25) });
 } });
 SHOTS.push({ start: T.card, end: END, tr: 'cut', draw(ctx, lt, t) { choiceCard(ctx, lt); } });
 

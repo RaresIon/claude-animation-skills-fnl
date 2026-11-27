@@ -15,11 +15,11 @@ for (let k = 0; k < 4; k++) { const g = document.createElement('canvas'); g.widt
 
 // captions: 3 words at a time, one emphasised word, never across a sentence
 const CHUNKS = (() => {
-  // split each phrase (up to punctuation) into balanced groups of at most 3 words: no orphan words
-  const phrases = []; let cur = null;
-  WORDS.forEach((w, i) => { const prev = WORDS[i - 1]; if (!cur || /[.,?!:]$/.test(prev.w) || prev.line !== w.line) { cur = []; phrases.push(cur); } cur.push(w); });
+  // 3 words at a time within each voiced sentence (no orphans: 4 -> 2+2, 7 -> 3+2+2)
+  const lines = []; WORDS.forEach(w => { (lines[w.line] = lines[w.line] || []).push(w); });
   const ch = [];
-  phrases.forEach(p => { const k = Math.ceil(p.length / 3); let i = 0; for (let j = 0; j < k; j++) { const n = Math.round((p.length - i) / (k - j)); const ws = p.slice(i, i + n); i += n; ch.push({ words: ws, s: ws[0].s, e: ws[ws.length - 1].e }); } });
+  lines.forEach(p => { if (!p) return; let sizes = []; let n = p.length; while (n > 0) { sizes.push(Math.min(3, n)); n -= 3; } if (sizes.length > 1 && sizes[sizes.length - 1] === 1) { sizes[sizes.length - 1] = 2; sizes[sizes.length - 2] = 2; }
+    let i = 0; sizes.forEach(k => { const ws = p.slice(i, i + k); i += k; ch.push({ words: ws, s: ws[0].s, e: ws[ws.length - 1].e }); }); });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .6 ? n.s : c.e + .3; });
   const EMPH = window.EMPH || [];
   ch.forEach(c => {
@@ -30,7 +30,7 @@ const CHUNKS = (() => {
   });
   return ch;
 })();
-function capText(s) { return s.toLowerCase().replace(/[-–—]/g, ' ').replace(/[^\p{L}\p{N}%' ]/gu, '').replace(/\s+/g, ' ').trim(); }
+function capText(s) { return s.toLowerCase().replace(/[–—]/g, ' ').replace(/[^\p{L}\p{N}%'\- ]/gu, '').replace(/\s+/g, ' ').trim(); }
 function drawCaption(ctx, t) {
   if ((window.CAP_OFF || []).some(([a, b]) => t >= a && t < b)) return;
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;

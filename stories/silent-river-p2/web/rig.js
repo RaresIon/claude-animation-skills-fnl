@@ -226,10 +226,13 @@ function infFace(ctx, hr, o) {
     ellipse(ctx, x, y + .006, rr, rr * .62, sd * -.12); ctx.lineWidth = .011; ctx.strokeStyle = INK; ctx.stroke();
   }
   const mo = fc.mouth != null ? fc.mouth : .5;
-  const mx = turn * .06 + .006, my = .105;
-  ctx.beginPath(); ctx.moveTo(mx - .036, my); ctx.quadraticCurveTo(mx, my - .01, mx + .034, my + .004);
-  ctx.quadraticCurveTo(mx + .022, my + .016 + mo * .04, mx - .004, my + .018 + mo * .042); ctx.quadraticCurveTo(mx - .03, my + .014 + mo * .03, mx - .036, my);
+  const mx = turn * .06 + .006, my = .11;
+  ctx.save(); ctx.translate(mx, my); ctx.rotate(-.18);
+  ctx.beginPath(); ctx.moveTo(-.05, -.004); ctx.lineTo(-.02, -.01); ctx.lineTo(.01, -.006); ctx.lineTo(.045, -.012);
+  ctx.quadraticCurveTo(.03, .012 + mo * .018, .0, .014 + mo * .02); ctx.quadraticCurveTo(-.035, .014 + mo * .012, -.05, -.004);
   fillStroke(ctx, '#140e10', .011);
+  ctx.fillStyle = '#d9d6c4'; for (const tx of [-.028, -.008, .014]) ctx.fillRect(tx, -.009, .012, .008);
+  ctx.restore();
 }
 // ---------- Pipoca the capuchin ----------
 // sits at (x,y) = seat point; s = size (about 1/3 of a person). returns mouth + hands for contact.
@@ -261,6 +264,7 @@ function pipoca(ctx, o) {
   circle(ctx, 0, 0, .19); ctx.lineWidth = .03; ctx.strokeStyle = INK; ctx.stroke();
   // eyes
   const lx = (o.look || [1, 0])[0] * .015, ly = (o.look || [0, 0])[1] * .015;
+  ctx.translate((o.peer || 0) * .05, 0);
   const er = o.wide ? .04 : .032;
   for (const sd of [-1, 1]) { circle(ctx, .03 + sd * .06, .0, er); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = .012; ctx.strokeStyle = INK; ctx.stroke(); circle(ctx, .03 + sd * .06 + lx, ly, o.wide ? .014 : .02); ctx.fillStyle = INK; ctx.fill(); }
   // mouth

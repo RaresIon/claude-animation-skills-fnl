@@ -227,9 +227,10 @@ function trail(ctx, t, cam, o = {}) {
   ctx.fillStyle = mid ? '#6a5a36' : '#4e4430'; ctx.fillRect(-900, TR.ground - 10, 3000, 80);
   ctx.beginPath(); ctx.moveTo(-900, TR.ground - 10); ctx.lineTo(2100, TR.ground - 10); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
   // creek
-  ctx.fillStyle = '#1a120c'; ctx.fillRect(-900, TR.creekTop, 3000, 200);
-  ctx.strokeStyle = 'rgba(220,200,170,.25)'; ctx.lineWidth = 3; const r = rng(3);
-  for (let i = 0; i < 18; i++) { const x = ((r() * 2400 + t * 40) % 2400) - 900, y = TR.creekTop + 20 + r() * 150; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 60, y); ctx.stroke(); }
+  const cg = ctx.createLinearGradient(0, TR.creekTop, 0, TR.creekTop + 200); cg.addColorStop(0, '#5a3e24'); cg.addColorStop(1, '#24170d'); ctx.fillStyle = cg; ctx.fillRect(-900, TR.creekTop, 3000, 200);
+  ctx.lineCap = 'round'; const r = rng(3);
+  for (let i = 0; i < 34; i++) { const x = ((r() * 2400 + t * 70) % 2400) - 900, y = TR.creekTop + 14 + r() * 170; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 35, y - 5, x + 70 + r() * 40, y); ctx.lineWidth = 3 + r() * 3; ctx.strokeStyle = `rgba(240,220,180,${.3 + r() * .35})`; ctx.stroke(); }
+  line(ctx, -900, TR.creekTop, 2100, TR.creekTop, 5);
   ctx.fillStyle = '#3a3020'; ctx.fillRect(-900, TR.ground + 60, 3000, TR.creekTop - TR.ground - 60);
   // far bank beyond the creek (lower: we look across it)
   ctx.fillStyle = '#2c3a22'; ctx.fillRect(-900, TR.creekTop + 200, 3000, 1200);
@@ -273,7 +274,7 @@ function mapInsert(ctx, lt) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#1a1712'; ctx.fillRect(0, 0, W, H);
   const k = easeOut(clamp(lt / .4));
-  ctx.translate(540, 820); ctx.scale(.9 + .1 * k, .9 + .1 * k); ctx.rotate(-.02);
+  ctx.translate(540, 740); ctx.scale(.78 + .07 * k, .78 + .07 * k); ctx.rotate(-.02);
   rrect(ctx, -430, -560, 860, 1080, 18); fillStroke(ctx, '#e9dfc4', 8);
   ctx.save(); rrect(ctx, -430, -560, 860, 1080, 18); ctx.clip(); ctx.fillStyle = 'rgba(120,150,90,.35)'; for (let i = 0; i < 40; i++) { const r = rng(i + 3); ellipse(ctx, -430 + r() * 860, -560 + r() * 1080, 40 + r() * 60, 30 + r() * 40); ctx.fill(); } ctx.restore();
   // Rio Negro across the top
